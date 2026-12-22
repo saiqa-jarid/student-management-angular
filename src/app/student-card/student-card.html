@@ -1,0 +1,296 @@
+
+<div class="main-wrapper">
+
+  <!-- Header Section -->
+  <header class="top-header">
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+
+      <div>
+        <h2>EduManage</h2>
+        <p>Student Management System</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <span class="admin-badge">
+        <i class="fa-solid fa-user-shield"></i>
+        Admin Panel
+      </span>
+    </div>
+  </header>
+
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+    <div>
+      <span class="welcome-label">MANAGEMENT DASHBOARD</span>
+      <h1>Student Management</h1>
+      <p>Manage your students, records and academic information.</p>
+    </div>
+
+    <div class="welcome-icon">
+      <i class="fa-solid fa-users"></i>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="stats-section">
+
+    <div class="stat-card">
+      <div class="stat-icon blue">
+        <i class="fa-solid fa-users"></i>
+      </div>
+      <div>
+        <p>Total Students</p>
+        <h2>{{ students.length }}</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">
+        <i class="fa-solid fa-book-open"></i>
+      </div>
+      <div>
+        <p>Available Courses</p>
+        <h2>04</h2>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon green">
+        <i class="fa-solid fa-user-check"></i>
+      </div>
+      <div>
+        <p>Active Records</p>
+        <h2>{{ students.length }}</h2>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Registration Form -->
+  <section class="form-section">
+
+    <div class="section-heading">
+      <div>
+        <span class="small-heading">STUDENT INFORMATION</span>
+        <h2>
+          {{ editMode ? 'Update Student' : 'Add New Student' }}
+        </h2>
+        <p>Enter the student details below.</p>
+      </div>
+
+      <div class="heading-icon">
+        <i class="fa-solid fa-user-plus"></i>
+      </div>
+    </div>
+
+    <form (ngSubmit)="saveStudent()" #studentForm="ngForm">
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label>Student Name</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-user"></i>
+            <input
+              type="text"
+              name="studentName"
+              [(ngModel)]="studentName"
+              placeholder="Enter student name"
+              required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Student ID</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-id-card"></i>
+            <input
+              type="text"
+              name="studentId"
+              [(ngModel)]="studentId"
+              placeholder="Example: STU004"
+              required
+              [disabled]="editMode">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-envelope"></i>
+            <input
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              placeholder="student@email.com"
+              required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Course Name</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-book"></i>
+            <select
+              name="course"
+              [(ngModel)]="course"
+              required>
+              <option value="">Select Course</option>
+              <option value="Web Development">Web Development</option>
+              <option value="Angular Development">Angular Development</option>
+              <option value="Graphic Designing">Graphic Designing</option>
+              <option value="Digital Marketing">Digital Marketing</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Contact Number</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-phone"></i>
+            <input
+              type="tel"
+              name="contact"
+              [(ngModel)]="contact"
+              placeholder="Enter contact number"
+              required>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="form-buttons">
+
+        <button type="submit" class="primary-btn"
+          [disabled]="studentForm.invalid">
+
+          <i class="fa-solid"
+            [class.fa-plus]="!editMode"
+            [class.fa-pen-to-square]="editMode"></i>
+
+          {{ editMode ? 'Update Student' : 'Add Student' }}
+        </button>
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="clearForm()">
+
+          <i class="fa-solid fa-rotate-left"></i>
+          Clear Form
+        </button>
+
+      </div>
+
+    </form>
+  </section>
+
+  <!-- Students List -->
+  <section class="students-section">
+
+    <div class="section-heading">
+      <div>
+        <span class="small-heading">STUDENT DIRECTORY</span>
+        <h2>All Students</h2>
+        <p>View and manage registered student records.</p>
+      </div>
+
+      <div class="total-badge">
+        {{ students.length }} Students
+      </div>
+    </div>
+
+    <div class="students-grid">
+
+      @for (student of students; track student.studentId; let i = $index) {
+
+        <div class="student-card">
+
+          <div class="student-card-top">
+
+            <div class="student-avatar">
+              {{ student.name.charAt(0).toUpperCase() }}
+            </div>
+
+            <span class="student-status">
+              <span></span>
+              Active
+            </span>
+
+          </div>
+
+          <h3>{{ student.name }}</h3>
+
+          <p class="student-id">
+            Student ID: {{ student.studentId }}
+          </p>
+
+          <div class="student-details">
+
+            <div class="detail-row">
+              <i class="fa-solid fa-envelope"></i>
+              <span>{{ student.email }}</span>
+            </div>
+
+            <div class="detail-row">
+              <i class="fa-solid fa-book"></i>
+              <span>{{ student.course }}</span>
+            </div>
+
+            <div class="detail-row">
+              <i class="fa-solid fa-phone"></i>
+              <span>{{ student.contact }}</span>
+            </div>
+
+          </div>
+
+          <div class="card-actions">
+
+            <button
+              class="edit-btn"
+              type="button"
+              (click)="editStudent(i)">
+
+              <i class="fa-solid fa-pen"></i>
+              Edit
+            </button>
+
+            <button
+              class="delete-btn"
+              type="button"
+              (click)="deleteStudent(i)">
+
+              <i class="fa-solid fa-trash"></i>
+              Delete
+            </button>
+
+          </div>
+
+        </div>
+
+      } @empty {
+
+        <div class="empty-state">
+          <i class="fa-solid fa-folder-open"></i>
+          <h3>No Students Found</h3>
+          <p>Add your first student using the form above.</p>
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2026 EduManage Student Management System.</p>
+    <p>Designed with <i class="fa-solid fa-heart"></i> for Education</p>
+  </footer>
+
+</div>
+

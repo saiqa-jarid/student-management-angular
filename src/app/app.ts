@@ -1,11 +1,14 @@
-import { Component, signal } from '@angular/core';
+
+import { Component } from '@angular/core';
+import { StudentCard } from './student-card/student-card';
 
 @Component({
-  imports: [],
   selector: 'app-root',
-  styleUrl: './app.css',
+  standalone: true,
+  imports: [StudentCard],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('student-management');
 }
+
